@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТРАНСФОРМАТОР — косплей на заказ</title>
+<style>
+/* Базовые сбросы и переменные темы */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #0a0a0a;
+    --card: #151515;
+    --card-hover: #1d1d1d;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --accent: #ffffff;
+    --border: #262626;
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* Шапка сайта */
+header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.logo {
+    font-weight: 900; font-size: 22px; letter-spacing: 2px;
+    color: var(--accent); text-decoration: none;
+}
+.logo span { color: var(--muted); font-weight: 400; }
+.menu { display: flex; gap: 32px; list-style: none; }
+.menu a {
+    color: var(--text); text-decoration: none; font-size: 15px;
+    transition: color 0.2s;
+}
+.menu a:hover { color: var(--accent); }
+
+/* Главный экран */
+.hero { padding: 90px 0 100px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
+.hero h1 {
+    font-size: 64px; line-height: 1.05; font-weight: 900;
+    letter-spacing: -1px; margin-bottom: 24px;
+}
+.hero h1 em { font-style: normal; color: var(--muted); }
+.slogan {
+    font-size: 22px; color: var(--muted); margin-bottom: 40px;
+    max-width: 480px;
+}
+.hero-img {
+    width: 100%; aspect-ratio: 4/5;
+    background: url("hero.jpg") center/cover no-repeat, var(--card);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+}
+
+/* Универсальная кнопка */
+.btn {
+    display: inline-block; padding: 16px 36px;
+    background: var(--accent); color: #000;
+    border: 2px solid var(--accent); border-radius: 999px;
+    font-weight: 700; font-size: 15px; letter-spacing: 0.5px;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.25s ease;
+}
+.btn:hover {
+    background: transparent; color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(255,255,255,0.3);
+}
+.btn-ghost {
+    background: transparent; color: var(--accent);
+}
+.btn-ghost:hover { background: var(--accent); color: #000; }
+
+/* Секции */
+section { padding: 90px 0; }
+.section-title {
+    font-size: 44px; font-weight: 900; margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+.section-sub { color: var(--muted); margin-bottom: 50px; font-size: 17px; }
+
+/* Карточки преимуществ */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px;
+    transition: all 0.3s ease;
+}
+.feature:hover { background: var(--card-hover); transform: translateY(-4px); }
+.feature-num {
+    font-size: 14px; color: var(--muted);
+    letter-spacing: 2px; margin-bottom: 20px;
+}
+.feature h3 { font-size: 22px; margin-bottom: 12px; }
+.feature p { color: var(--muted); font-size: 15px; }
+
+/* Тарифы */
+.pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.plan {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 36px 32px;
+    display: flex; flex-direction: column;
+    transition: all 0.3s ease;
+}
+.plan:hover { border-color: #3a3a3a; transform: translateY(-4px); }
+.plan.featured { background: var(--accent); color: #000; border-color: var(--accent); }
+.plan.featured .plan-price-sub, .plan.featured li { color: #333; }
+.plan-name { font-size: 14px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; }
+.plan.featured .plan-name { color: #666; }
+.plan-price { font-size: 42px; font-weight: 900; margin-bottom: 4px; }
+.plan-price-sub { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.plan ul { list-style: none; margin-bottom: 32px; flex-grow: 1; }
+.plan li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.plan.featured li { border-color: rgba(0,0,0,0.1); }
+.plan .btn { width: 100%; text-align: center; }
+.plan.featured .btn { background: #000; color: #fff; border-color: #000; }
+.plan.featured .btn:hover { background: transparent; color: #000; }
+
+/* Отзывы */
+.reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.review {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px;
+}
+.review-text { font-size: 17px; margin-bottom: 24px; line-height: 1.6; }
+.review-author { display: flex; align-items: center; gap: 14px; }
+.avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #fff, #555);
+    color: #000; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+}
+.review-name { font-weight: 700; }
+.review-role { color: var(--muted); font-size: 13px; }
+
+/* Подвал */
+footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 0 40px;
+    margin-top: 40px;
+}
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.foot-title { font-size: 13px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; }
+.foot-list { list-style: none; }
+.foot-list li { margin-bottom: 10px; }
+.foot-list a { color: var(--text); text-decoration: none; font-size: 15px; }
+.foot-list a:hover { color: var(--muted); }
+.copy {
+    border-top: 1px solid var(--border); padding-top: 24px;
+    color: var(--muted); font-size: 14px; text-align: center;
+}
+
+/* Адаптив */
+@media (max-width: 900px) {
+    .hero-grid, .features, .pricing, .reviews, .foot-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 44px; }
+    .section-title { font-size: 32px; }
+    .menu { display: none; }
+    section { padding: 60px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Шапка сайта -->
+<header>
+    <div class="container nav">
+        <a href="#" class="logo">ТРАНСФОРМАТОР<span>®</span></a>
+        <ul class="menu">
+            <li><a href="#features">Преимущества</a></li>
+            <li><a href="#pricing">Тарифы</a></li>
+            <li><a href="#reviews">Отзывы</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Главный экран -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <h1>Твой образ.<br><em>Наше исполнение.</em></h1>
+            <p class="slogan">Воплоти альтер-эго.</p>
+            <a href="#pricing" class="btn">Оставить заявку</a>
+        </div>
+        <!-- Картинка hero.jpg должна лежать рядом с index.html -->
+        <div class="hero-img" role="img" aria-label="Косплей-образ"></div>
+    </div>
+</section>
+
+<!-- Блок преимуществ -->
+<section id="features">
+    <div class="container">
+        <h2 class="section-title">Почему мы</h2>
+        <p class="section-sub">Три причины доверить нам свой следующий конвент</p>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-num">01 / ПОШИВ</div>
+                <h3>Под ваши мерки</h3>
+                <p>Каждый костюм шьётся индивидуально. Никаких «усреднённых» размеров — только точная посадка по вашей фигуре.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-num">02 / ДЕТАЛИ</div>
+                <h3>Уровень конвента</h3>
+                <p>Работаем с EVA-foam, 3D-печатью, литьём и покраской. Детализация, которую заметят судьи и фотографы.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-num">03 / СРОКИ</div>
+                <h3>От 2 недель</h3>
+                <p>Понимаем, что дедлайн конвента не сдвинешь. Срочные заказы — реально, без потери качества.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок тарифов -->
+<section id="pricing">
+    <div class="container">
+        <h2 class="section-title">Тарифы</h2>
+        <p class="section-sub">Выберите уровень воплощения</p>
+        <div class="pricing">
+            <div class="plan">
+                <div class="plan-name">Старт</div>
+                <div class="plan-price">от 8 000 ₽</div>
+                <div class="plan-price-sub">аксессуары и детали</div>
+                <ul>
+                    <li>Один предмет образа</li>
+                    <li>Консультация по референсу</li>
+                    <li>Срок — от 7 дней</li>
+                </ul>
+                <a href="#" class="btn btn-ghost">Заказать</a>
+            </div>
+            <div class="plan featured">
+                <div class="plan-name">Персонаж</div>
+                <div class="plan-price">от 35 000 ₽</div>
+                <div class="plan-price-sub">полный костюм</div>
+                <ul>
+                    <li>Костюм под ваши мерки</li>
+                    <li>Базовый реквизит</li>
+                    <li>Две примерки</li>
+                    <li>Срок — от 3 недель</li>
+                </ul>
+                <a href="#" class="btn">Заказать</a>
+            </div>
+            <div class="plan">
+                <div class="plan-name">Легенда</div>
+                <div class="plan-price">от 80 000 ₽</div>
+                <div class="plan-price-sub">образ под ключ</div>
+                <ul>
+                    <li>Костюм + сложный реквизит</li>
+                    <li>Грим и парик в комплекте</li>
+                    <li>Сопровождение на конвенте</li>
+                </ul>
+                <a href="#" class="btn btn-ghost">Заказать</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Блок отзывов -->
+<section id="reviews">
+    <div class="container">
+        <h2 class="section-title">Отзывы</h2>
+        <p class="section-sub">Что говорят те, кто уже выходил на сцену в наших работах</p>
+        <div class="reviews">
+            <div class="review">
+                <p class="review-text">«Заказывала костюм Геральта на StarCon. Швы идеальные, медальон — как живой. Судьи дали приз за детализацию. Спасибо, ребята.»</p>
+                <div class="review-author">
+                    <div class="avatar">А</div>
+                    <div>
+                        <div class="review-name">Алина К.</div>
+                        <div class="review-role">косплеер, 4 года в теме</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review">
+                <p class="review-text">«Сделали броню за 18 дней до конвента. Думал, не успеют — а они ещё и подсветку в меч встроили. Теперь только к ним.»</p>
+                <div class="review-author">
+                    <div class="avatar">Д</div>
+                    <div>
+                        <div class="review-name">Дмитрий В.</div>
+                        <div class="review-role">участник маскосплей-баттлов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Подвал -->
+<footer>
+    <div class="container">
+        <div class="foot-grid">
+            <div>
+                <a href="#" class="logo">ТРАНСФОРМАТОР<span>®</span></a>
+                <p style="color: var(--muted); margin-top: 16px; max-width: 340px;">
+                    Мастерская косплея на заказ. Работаем по всей России, принимаем заказы онлайн.
+                </p>
+            </div>
+            <div>
+                <div class="foot-title">Контакты</div>
+                <ul class="foot-list">
+                    <li><a href="mailto:hello@transformator.cos">hello@transformator.cos</a></li>
+                    <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+                    <li>Москва, ул. Аниме, 42</li>
+                </ul>
+            </div>
+            <div>
+                <div class="foot-title">Соцсети</div>
+                <ul class="foot-list">
+                    <li><a href="#">VK</a></li>
+                    <li><a href="#">Telegram</a></li>
+                    <li><a href="#">Instagram*</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copy">© 2026 ТРАНСФОРМАТОР. Все персонажи принадлежат их правообладателям.</div>
+    </div>
+</footer>
+
+</body>
+</html>
